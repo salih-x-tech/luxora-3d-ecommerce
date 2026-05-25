@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --color-lux-bg: #0a0a0f;
+  --color-lux-surface: #12121a;
+  --color-lux-card: #1a1a26;
+  --color-lux-border: rgba(255, 255, 255, 0.08);
+  --color-lux-purple: #a855f7;
+  --color-lux-pink: #ec4899;
+  --color-lux-gold: #f59e0b;
+  --color-lux-cyan: #06b6d4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-lux-bg);
+  color: #f4f4f5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Light mode overrides */
+html.light body {
+  background-color: #f8f8fc;
+  color: #18181b;
+}
+
+html.light .glass {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #a855f7, #ec4899, #f59e0b);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7, #ec4899);
+  border-radius: 3px;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f0f0f5;
+}
+
+/* Hide default cursor when animated cursor is active */
+body.custom-cursor,
+body.custom-cursor * {
+  cursor: none !important;
+}
+
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.custom-cursor-dot.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor-dot.is-hand {
+  transform-origin: 2px 2px;
+}
+
+.custom-cursor-dot.is-hand .cursor-arrow-svg {
+  transform: scale(0.92);
+}
+
+html.light .cursor-arrow-svg path {
+  stroke: #18181b;
+}
+
+/* Responsive: prevent horizontal overflow */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Light mode — form & nav inputs */
+html.light input,
+html.light textarea,
+html.light select {
+  color: #18181b;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #71717a;
+}
+
+html.light nav input,
+html.light .glass input:not([type="submit"]):not([type="button"]),
+html.light .glass textarea {
+  color: #18181b;
+}
+
+/* Safe area for notched phones */
+@supports (padding: max(0px)) {
+  .safe-x {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+}
+
+/* Canvas container */
+.canvas-container {
+  touch-action: none;
+}
+
+@media (max-width: 1023px) {
+  .canvas-container {
+    touch-action: pan-y;
+  }
+}
