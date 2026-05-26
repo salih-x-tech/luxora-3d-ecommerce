@@ -82,12 +82,6 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-### Build for Production
-
-```bash
-npm run build
-npm run preview
-```
 
 ## Project Structure
 
@@ -129,16 +123,6 @@ premium-3d-ecommerce/
 | `/about` | About Us — Company story & values |
 | `/contact` | Contact — Contact form |
 
-## Portfolio Tips
-
-1. Deploy to **Vercel** or **Netlify** for a live demo link
-2. Record a **screen capture** showing 3D interactions
-3. Add to GitHub with topics: `react`, `threejs`, `ecommerce`, `portfolio`
-4. Link from LinkedIn featured section
-
-## License
-
-MIT — Free to use for portfolio and learning purposes.
 
 ---
 
